@@ -1,0 +1,90 @@
+#include <iostream>
+using namespace std;
+
+// Base class
+class Shape {
+public:
+    // Virtual function for polymorphism
+    virtual void area() {
+        cout << "Area calculation not defined for generic shape." << endl;
+    }
+
+    // Virtual destructor (optional but good practice)
+    virtual ~Shape() {}
+};
+
+// Derived class: Rectangle
+class Rectangle : public Shape {
+private:
+    double length;
+    double width;
+public:
+    // Constructor
+    Rectangle(double l, double w) {
+        length = l;
+        width = w;
+    }
+
+    // Override area method
+    void area() override {
+        cout << "Area of Rectangle = " << length * width << endl;
+    }
+};
+
+// Derived class: Circle
+class Circle : public Shape {
+private:
+    double radius;
+public:
+    // Constructor
+    Circle(double r) {
+        radius = r;
+    }
+
+    // Override area method
+    void area() override {
+        cout << "Area of Circle = " << 3.14159 * radius * radius << endl;
+    }
+};
+
+// Class to test polymorphism
+class PolymorphismTest {
+public:
+    void run() {
+        Shape* shapePtr = nullptr;
+        int choice;
+
+        cout << "Choose a shape:\n1. Rectangle\n2. Circle\nEnter choice: ";
+        cin >> choice;
+
+        if (choice == 1) {
+            double length, width;
+            cout << "Enter length: ";
+            cin >> length;
+            cout << "Enter width: ";
+            cin >> width;
+            shapePtr = new Rectangle(length, width);
+        } else if (choice == 2) {
+            double radius;
+            cout << "Enter radius: ";
+            cin >> radius;
+            shapePtr = new Circle(radius);
+        } else {
+            cout << "Invalid choice!" << endl;
+            return;
+        }
+
+        // Demonstrate polymorphism
+        shapePtr->area();
+
+        // Clean up memory
+        delete shapePtr;
+    }
+};
+
+// Main function
+int main() {
+    PolymorphismTest test;
+    test.run();
+    return 0;
+}
